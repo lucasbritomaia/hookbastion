@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookBastion — Async Webhook Gateway, HMAC Verifier &amp; DLQ Replay | Created by Lucas Brito Maia &amp; Lukie Labs</title>
+  <meta name="description" content="Self-hosted webhook ingestion gateway with constant-time HMAC-SHA256 verification, exponential backoff retries, and dead-letter replay. Created by Lucas Brito Maia &amp; Lukie Labs." />
+  <meta name="author" content="Lucas Brito Maia &amp; Lukie Labs" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="ll-topbar">
+    <div class="ll-brand">
+      <a class="ll-hub-link" href="../index.html">← Lukie Labs Hub</a>
+      <img src="./assets/icon.svg" alt="HookBastion Logo" width="28" height="28" style="border-radius:6px;" />
+      <span class="ll-proj-id">#016 // HOOKBASTION</span>
+    </div>
+    <div class="ll-author-tag">
+      <span>Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong></span>
+      <span>•</span>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a>
+      <span>•</span>
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <main class="ll-shell">
+    <section class="ll-hero">
+      <div>
+        <h1>HookBastion Webhook Gateway, HMAC Verifier &amp; DLQ Replay</h1>
+        <p class="ll-hero-sub">
+          Inspect inbound Stripe, GitHub, and payment webhooks with constant-time <code>HMAC-SHA256</code> verification, 5-minute replay-timestamp protection, exponential-backoff queuing, and 1-click Dead-Letter replay.
+        </p>
+      </div>
+      <div class="ll-telemetry-strip">
+        <div class="ll-readout">Delivered: <span id="hb-ok-count" class="val">0</span></div>
+        <div class="ll-readout">Dead-Letter Queue: <span id="hb-dlq-count" class="val">0</span></div>
+      </div>
+    </section>
+
+    <div class="hb-grid">
+      <section class="ll-panel" aria-label="Webhook emitter and fault simulator">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Webhook Emitter &amp; HMAC Simulator</h2>
+        </div>
+        <div class="ll-panel-body" style="display:flex; flex-direction:column; gap:0.8rem;">
+          <div>
+            <label class="ll-label" for="hb-provider">Provider Signature Standard</label>
+            <select id="hb-provider" class="ll-select">
+              <option value="stripe">Stripe (t=timestamp,v1=hmac_sha256)</option>
+              <option value="github">GitHub (X-Hub-Signature-256)</option>
+              <option value="asaas">Asaas / Pix Payment Webhook</option>
+            </select>
+          </div>
+          <div>
+            <label class="ll-label" for="hb-secret">Signing Secret</label>
+            <input id="hb-secret" class="ll-input ll-mono" value="whsec_lukie_labs_prod_99481a" />
+          </div>
+          <div>
+            <label class="ll-label" for="hb-downstream">Downstream Consumer Simulation</label>
+            <select id="hb-downstream" class="ll-select">
+              <option value="200">Healthy Consumer (200 OK in 18ms)</option>
+              <option value="503">Outage 503 → Exponential Backoff to DLQ</option>
+              <option value="tamper">Tampered Body Attack (HMAC Reject 401)</option>
+            </select>
+          </div>
+          <div>
+            <label class="ll-label" for="hb-payload">JSON Event Payload</label>
+            <textarea id="hb-payload" class="ll-textarea" rows="8" spellcheck="false"></textarea>
+          </div>
+          <button id="hb-fire-btn" class="ll-btn ll-btn-primary" type="button">Dispatch Signed Webhook →</button>
+          <button id="hb-replay-all" class="ll-btn ll-btn-emerald" type="button">Replay All Dead-Letter Events ↻</button>
+        </div>
+      </section>
+
+      <section class="ll-panel" aria-label="Live webhook ingestion stream">
+        <div class="ll-panel-head">
+          <h2 class="ll-panel-title">Live Ingestion &amp; Cryptographic Verification Stream</h2>
+          <span class="ll-tag ll-tag-cyan">CLI: python3 lukie_hook.py --port 3000</span>
+        </div>
+        <div class="ll-panel-body">
+          <div id="hb-events-list" class="hb-stream"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="ll-footer">
+    <div><strong>HookBastion</strong> — Created by <strong>Lucas Brito Maia &amp; Lukie Labs</strong>. Self-Hosted Webhook Infrastructure.</div>
+    <div>
+      <a href="https://lukie.com.br" target="_blank" rel="noopener">lukie.com.br</a> &nbsp;•&nbsp;
+      <a href="https://linkedin.com/in/lucasbritomaia" target="_blank" rel="noopener">linkedin.com/in/lucasbritomaia</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

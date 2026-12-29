@@ -1,0 +1,29 @@
+{
+  "project_number": "#016",
+  "repository_name": "hookbastion",
+  "display_name": "HookBastion",
+  "tagline": "Self-Hosted Async Webhook Gateway, HMAC Verifier, Backoff DLQ & CLI Tunnel",
+  "created_by": "Lucas Brito Maia & Lukie Labs",
+  "portfolio_url": "https://lukie.com.br",
+  "linkedin_url": "https://linkedin.com/in/lucasbritomaia",
+  "replaces_commercial_software": "Hookdeck ($39/mo), Svix & Webhook.site Pro ($18/mo)",
+  "category": "Full-Stack API & Distributed Systems Platform",
+  "tech_stack": [
+    "Python 3.12 Server",
+    "SQLite Event Queue",
+    "Constant-Time HMAC-SHA256",
+    "Web Crypto API",
+    "CLI Tunnel (`lukie_hook.py`)"
+  ],
+  "github_topics": [
+    "webhooks",
+    "hmac-sha256",
+    "dead-letter-queue",
+    "python",
+    "distributed-systems",
+    "lukie-labs"
+  ],
+  "license": "MIT",
+  "entry_html": "index.html",
+  "test_command": "npm test"
+}

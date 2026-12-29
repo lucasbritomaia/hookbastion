@@ -1,0 +1,20 @@
+{
+  "name": "@lukie-labs/hookbastion",
+  "version": "1.0.0",
+  "description": "HookBastion \u2014 Self-Hosted Async Webhook Gateway, HMAC Verifier, Backoff DLQ & CLI Tunnel. Created by Lucas Brito Maia & Lukie Labs.",
+  "author": "Lucas Brito Maia & Lukie Labs <https://lukie.com.br>",
+  "license": "MIT",
+  "homepage": "https://lukie.com.br/tools/hookbastion",
+  "keywords": [
+    "webhooks",
+    "hmac-sha256",
+    "dead-letter-queue",
+    "python",
+    "distributed-systems",
+    "lukie-labs"
+  ],
+  "scripts": {
+    "test": "node --test tests/test_suite.mjs",
+    "start": "python3 server.py"
+  }
+}
